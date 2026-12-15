@@ -31,3 +31,6 @@ data/processed/
 Thumbs.db
 .vscode/
 .idea/
+
+# Generated model outputs
+outputs/
