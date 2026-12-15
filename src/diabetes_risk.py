@@ -59,7 +59,6 @@ def make_synthetic_diabetes_data(n_samples: int = 768, random_state: int = RANDO
         "age": age,
         "outcome": target,
     })
-    # Missing values are introduced for the preprocessing demonstration.
     for column, rate in {
         "glucose": .005, "blood_pressure": .014, "skin_thickness": .295,
         "insulin": .489, "bmi": .014,
@@ -73,7 +72,6 @@ def train_and_evaluate(data: pd.DataFrame, output_dir: Path) -> pd.DataFrame:
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=.2, random_state=RANDOM_STATE, stratify=y
     )
-    # Imputation and scaling are fitted only on training folds, avoiding leakage.
     preprocessor = ColumnTransformer([
         ("numeric", Pipeline([
             ("imputer", SimpleImputer(strategy="median", add_indicator=True)),
@@ -109,11 +107,14 @@ def train_and_evaluate(data: pd.DataFrame, output_dir: Path) -> pd.DataFrame:
         })
         RocCurveDisplay.from_predictions(y_test, probabilities, name=name, ax=ax)
         if name == "Random Forest":
-            ConfusionMatrixDisplay.from_predictions(y_test, predictions, display_labels=["Lower score", "Higher score"])
-            plt.title("Synthetic diabetes exercise — Random Forest")
-            plt.tight_layout()
-            plt.savefig(output_dir / "diabetes_confusion_matrix.png", dpi=160)
-            plt.close()
+            matrix_fig, matrix_ax = plt.subplots(figsize=(5, 4))
+            ConfusionMatrixDisplay.from_predictions(
+                y_test, predictions, display_labels=["Lower score", "Higher score"], ax=matrix_ax
+            )
+            matrix_ax.set_title("Synthetic exercise — Random Forest")
+            matrix_fig.tight_layout()
+            matrix_fig.savefig(output_dir / "diabetes_confusion_matrix.png", dpi=160)
+            plt.close(matrix_fig)
             print("\nRandom Forest classification report:")
             print(classification_report(y_test, predictions, zero_division=0))
     ax.plot([0, 1], [0, 1], linestyle="--", label="Random baseline")
@@ -139,10 +140,6 @@ def main() -> None:
     print(f"Generated {len(data):,} synthetic rows; positive-label prevalence: {data.outcome.mean():.1%}")
     print("WARNING: synthetic educational data only; not for medical use.")
     print(train_and_evaluate(data, args.output_dir).to_string(index=False))
-
-
-if __python_placeholder__:
-    pass
 
 
 if __name__ == "__main__":
