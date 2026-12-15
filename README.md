@@ -1,91 +1,118 @@
-# Machine Learning & Predictive Analytics Portfolio
+# Data Analytics & Machine Learning Projects
 
-A collection of practical machine-learning projects focused on business analytics and healthcare risk prediction. The repository currently contains a Customer Churn Prediction workflow and a Diabetes Risk Prediction workflow.
+A practical portfolio repository containing two independently runnable classification projects. The focus is on clean Python workflows, reproducibility, honest evaluation, and clear communication of limitations.
+
+> **Dataset transparency:** Both new standalone pipelines generate synthetic data. The diabetes exercise does **not** use the Pima Indians Diabetes dataset or real patient records. The telecom exercise does **not** use real customer data. Results are demonstrations of workflow and must not be presented as real-world performance.
 
 ## Projects
 
-| Project | Problem | Approach | Dataset |
+| Project | Problem explored | Data used | Main outputs |
 |---|---|---|---|
-| [Customer Churn Prediction](#1-customer-churn-prediction) | Identify customers who may discontinue a telecom service | Classification models and churn-driver analysis | Synthetic telecom dataset (5,000 records, as documented in the project) |
-| [Diabetes Risk Prediction](#2-diabetes-risk-prediction) | Estimate diabetes risk from diagnostic measurements | Data cleaning, imputation, classification and feature importance | Pima Indians Diabetes dataset (768 records) |
+| Customer churn classification | Explore factors associated with simulated customer churn | 5,000 synthetic telecom-style rows by default | Model comparison, ROC curve, confusion matrix |
+| Diabetes-risk classification exercise | Demonstrate a tabular classification workflow | 768 synthetic rows by default | Model comparison, ROC curve, confusion matrix |
 
-## 1. Customer Churn Prediction
+## Repository structure
 
-**Goal:** Build a classification workflow to identify customers who may be at risk of leaving a telecom provider.
+```text
+.
+├── src/
+│   ├── churn_prediction.py
+│   └── diabetes_risk.py
+├── tests/
+│   └── test_data_generation.py
+├── .github/
+│   └── workflows/
+│       └── python-checks.yml
+├── outputs/                 # generated locally; not committed
+├── requirements.txt
+└── README.md
+```
 
-**Workflow**
-1. Prepare customer-level data and inspect data quality.
-2. Encode categorical features and engineer model-ready inputs.
-3. Split data into training and test sets; scale features where required.
-4. Train and compare Logistic Regression, Random Forest and Gradient Boosting.
-5. Evaluate with accuracy, recall, ROC-AUC, cross-validation and a confusion matrix.
-6. Review churn-related patterns such as contract type, tenure, monthly charges and support availability.
+The original combined notebook and Python file are retained as exploratory project history. For a clean, reproducible run, use the standalone scripts under `src/`.
 
-**Dataset note:** The project documentation describes a synthetic dataset of 5,000 records. Results should therefore be interpreted as a learning exercise, not as evidence of performance on a production telecom population.
+## Quick start
 
-## 2. Diabetes Risk Prediction
-
-**Goal:** Explore whether diagnostic measurements can help classify diabetes outcomes in a public benchmark dataset.
-
-**Workflow**
-1. Load and inspect the Pima Indians Diabetes dataset.
-2. Treat clinically implausible zero values in selected measurements as missing, then impute.
-3. Prepare and scale features as appropriate for the selected model.
-4. Train a Random Forest classifier.
-5. Evaluate using precision, recall, F1-score, ROC-AUC and a classification report.
-6. Examine feature importance to understand which inputs influence predictions.
-
-**Responsible-use note:** This is an educational machine-learning project, not a medical diagnostic tool. It must not be used to make clinical decisions. The generated data is synthetic and must not be presented as validation on real patient records.
-
-## Repository Contents
-
-- `customer_churn_prediction_&_Diabetes_Risk_Detection_.ipynb` — combined exploratory and modelling notebook.
-- `customer_churn_prediction_&_diabetes_risk_detection_.py` — Python implementation.
-
-## Tech Stack
-
-- **Language:** Python
-- **Data:** Pandas, NumPy
-- **Machine learning:** scikit-learn
-- **Visualization:** Matplotlib, Seaborn
-- **Environment:** Jupyter Notebook / Google Colab
-
-## Skills Demonstrated
-
-Data cleaning · Exploratory data analysis · Feature engineering · Classification · Model evaluation · Cross-validation · Data visualization · Predictive analytics · Responsible AI
-
-## Run Locally
+### 1. Set up the environment
 
 ```bash
 git clone https://github.com/kulkarnielder-ux/customer-churn-prediction-Diabetes-Risk-Detection.git
 cd customer-churn-prediction-Diabetes-Risk-Detection
+
 python -m venv .venv
 ```
 
-Activate the virtual environment, then install the libraries:
+Activate it:
 
 ```bash
-# Windows
-.venv\\Scripts\\activate
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 
 # macOS / Linux
 source .venv/bin/activate
-
-pip install pandas numpy scikit-learn matplotlib seaborn jupyter
-jupyter notebook
 ```
 
-## Next Improvements
+Install dependencies:
 
-- Separate the two projects into dedicated, focused repositories.
-- Add a reproducible requirements file and dataset/source instructions.
-- Add baseline comparisons, tuned models and clearly reported test metrics.
-- Add explainability (for example, SHAP) where appropriate.
-- Add tests and a documented inference workflow.
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 2. Run either project
+
+Customer churn:
+
+```bash
+python src/churn_prediction.py
+```
+
+Diabetes-risk exercise:
+
+```bash
+python src/diabetes_risk.py
+```
+
+Both scripts accept optional arguments. Example:
+
+```bash
+python src/churn_prediction.py --samples 6000 --output-dir outputs/churn
+python src/diabetes_risk.py --samples 1000 --output-dir outputs/diabetes
+```
+
+Each run reports model metrics and saves comparison CSV files and evaluation plots in the selected output directory.
+
+## Methodology
+
+- Stratified train/test split with a fixed random seed.
+- Preprocessing is included inside scikit-learn pipelines so imputers, encoders, and scalers are fitted on training data rather than the full dataset.
+- Categorical telecom fields are one-hot encoded.
+- Missing numeric values in the diabetes exercise are imputed within the model pipeline.
+- Models are compared using test-set metrics and five-fold cross-validation on the training partition.
+- Evaluation includes ROC-AUC; additional classification metrics are reported for context.
+
+## Tests and continuous integration
+
+Run the tests locally:
+
+```bash
+pytest -q
+```
+
+A GitHub Actions workflow runs the test suite on pushes and pull requests to `main`.
+
+## Responsible use and limitations
+
+- These datasets are generated by code and are not substitutes for validated benchmark or production datasets.
+- Synthetic patterns can make a model appear more useful than it would be on independent real-world data.
+- The diabetes exercise is strictly educational. It is not a diagnostic system, medical device, or clinical decision-support tool.
+- No model score in this repository should be interpreted as evidence of clinical validity or business deployment readiness.
+
+## Skills demonstrated
+
+Python · Pandas · NumPy · scikit-learn · Data preprocessing · Classification · Cross-validation · Model evaluation · Data visualization · Reproducible workflows · GitHub Actions
 
 ## Author
 
-**Omkar Kulkarni**  
-Data Analytics · Machine Learning · Predictive Modelling
+**Omkar Kulkarni** — Data Analytics and Machine Learning
 
-[GitHub](https://github.com/kulkarnielder-ux)
+[GitHub profile](https://github.com/kulkarnielder-ux)
