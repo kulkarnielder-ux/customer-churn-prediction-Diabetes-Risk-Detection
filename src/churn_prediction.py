@@ -20,7 +20,7 @@ from sklearn.metrics import (
     confusion_matrix,
     ConfusionMatrixDisplay,
     roc_auc_score,
-    roc_curve,
+    roc_curve, recall_score,
 )
 from sklearn.model_selection import cross_val_score, train_test_split, StratifiedKFold
 from sklearn.pipeline import Pipeline
@@ -107,7 +107,7 @@ def train_and_evaluate(data: pd.DataFrame, output_dir: Path) -> pd.DataFrame:
         rows.append({
             "model": name,
             "accuracy": accuracy_score(y_test, predictions),
-            "recall": __import__("sklearn.metrics").metrics.recall_score(y_test, predictions, zero_division=0),
+            "recall": recall_score(y_test, predictions, zero_division=0),
             "test_roc_auc": auc,
             "cv_roc_auc_mean": cv_auc.mean(),
             "cv_roc_auc_std": cv_auc.std(),
