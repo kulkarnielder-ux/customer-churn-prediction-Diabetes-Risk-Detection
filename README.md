@@ -35,7 +35,7 @@ A collection of practical machine-learning projects focused on business analytic
 5. Evaluate using precision, recall, F1-score, ROC-AUC and a classification report.
 6. Examine feature importance to understand which inputs influence predictions.
 
-**Responsible-use note:** This is an educational machine-learning project, not a medical diagnostic tool. It must not be used to make clinical decisions. The dataset has known population and representativeness limitations.
+**Responsible-use note:** This is an educational machine-learning project, not a medical diagnostic tool. It must not be used to make clinical decisions. The generated data is synthetic and must not be presented as validation on real patient records.
 
 ## Repository Contents
 
@@ -88,4 +88,4 @@ jupyter notebook
 **Omkar Kulkarni**  
 Data Analytics · Machine Learning · Predictive Modelling
 
-[Portfolio](https://omkar-kulkarni-portfolio.omkar260205.chatgpt.site/) · [GitHub](https://github.com/kulkarnielder-ux)
+[GitHub](https://github.com/kulkarnielder-ux)
