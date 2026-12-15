@@ -1,204 +1,91 @@
-# 🚀 Machine Learning Portfolio Projects
+# Machine Learning & Predictive Analytics Portfolio
 
-This repository contains end-to-end machine learning projects demonstrating skills in data preprocessing, predictive analytics, model evaluation, visualization, and ethical AI practices. These projects were developed as part of a portfolio focused on Data Analytics, Machine Learning, and Predictive Modeling.
+A collection of practical machine-learning projects focused on business analytics and healthcare risk prediction. The repository currently contains a Customer Churn Prediction workflow and a Diabetes Risk Prediction workflow.
 
----
+## Projects
 
-# 📊 Project 1: Customer Churn Prediction Pipeline
+| Project | Problem | Approach | Dataset |
+|---|---|---|---|
+| [Customer Churn Prediction](#1-customer-churn-prediction) | Identify customers who may discontinue a telecom service | Classification models and churn-driver analysis | Synthetic telecom dataset (5,000 records, as documented in the project) |
+| [Diabetes Risk Prediction](#2-diabetes-risk-prediction) | Estimate diabetes risk from diagnostic measurements | Data cleaning, imputation, classification and feature importance | Pima Indians Diabetes dataset (768 records) |
 
-## Project Overview
+## 1. Customer Churn Prediction
 
-This project develops a predictive analytics pipeline to identify customers at risk of leaving a telecom service provider. Multiple machine learning classification models were evaluated to determine the most effective approach for customer retention analysis.
+**Goal:** Build a classification workflow to identify customers who may be at risk of leaving a telecom provider.
 
-## Dataset
+**Workflow**
+1. Prepare customer-level data and inspect data quality.
+2. Encode categorical features and engineer model-ready inputs.
+3. Split data into training and test sets; scale features where required.
+4. Train and compare Logistic Regression, Random Forest and Gradient Boosting.
+5. Evaluate with accuracy, recall, ROC-AUC, cross-validation and a confusion matrix.
+6. Review churn-related patterns such as contract type, tenure, monthly charges and support availability.
 
-* Dataset Type: Synthetic Telecom Customer Dataset
-* Number of records: 5,000 customers
-* Objective: Predict customer churn
-* Target Variable: Churn (Yes/No)
+**Dataset note:** The project documentation describes a synthetic dataset of 5,000 records. Results should therefore be interpreted as a learning exercise, not as evidence of performance on a production telecom population.
 
-## Technologies Used
+## 2. Diabetes Risk Prediction
 
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* Matplotlib
-* Seaborn
+**Goal:** Explore whether diagnostic measurements can help classify diabetes outcomes in a public benchmark dataset.
 
-## Methodology
+**Workflow**
+1. Load and inspect the Pima Indians Diabetes dataset.
+2. Treat clinically implausible zero values in selected measurements as missing, then impute.
+3. Prepare and scale features as appropriate for the selected model.
+4. Train a Random Forest classifier.
+5. Evaluate using precision, recall, F1-score, ROC-AUC and a classification report.
+6. Examine feature importance to understand which inputs influence predictions.
 
-### 1. Data Generation
+**Responsible-use note:** This is an educational machine-learning project, not a medical diagnostic tool. It must not be used to make clinical decisions. The dataset has known population and representativeness limitations.
 
-A synthetic telecom dataset was created containing:
+## Repository Contents
 
-* Customer tenure
-* Monthly charges
-* Contract types
-* Payment methods
-* Technical support
-* Internet services
-* Customer demographics
+- `customer_churn_prediction_&_Diabetes_Risk_Detection_.ipynb` — combined exploratory and modelling notebook.
+- `customer_churn_prediction_&_diabetes_risk_detection_.py` — Python implementation.
 
-### 2. Data Preprocessing
+## Tech Stack
 
-* Label encoding of categorical variables
-* Feature engineering
-* Train-test split
-* Feature scaling for linear models
+- **Language:** Python
+- **Data:** Pandas, NumPy
+- **Machine learning:** scikit-learn
+- **Visualization:** Matplotlib, Seaborn
+- **Environment:** Jupyter Notebook / Google Colab
 
-### 3. Machine Learning Models
+## Skills Demonstrated
 
-The following classification algorithms were implemented:
+Data cleaning · Exploratory data analysis · Feature engineering · Classification · Model evaluation · Cross-validation · Data visualization · Predictive analytics · Responsible AI
 
-* Logistic Regression
-* Random Forest Classifier
-* Gradient Boosting Classifier
+## Run Locally
 
-### 4. Model Evaluation
+```bash
+git clone https://github.com/kulkarnielder-ux/customer-churn-prediction-Diabetes-Risk-Detection.git
+cd customer-churn-prediction-Diabetes-Risk-Detection
+python -m venv .venv
+```
 
-Performance metrics used:
+Activate the virtual environment, then install the libraries:
 
-* Accuracy
-* Recall
-* ROC-AUC Score
-* 5-Fold Cross Validation ROC-AUC
-* Classification Report
-* Confusion Matrix
+```bash
+# Windows
+.venv\\Scripts\\activate
 
-### 5. Visualization
+# macOS / Linux
+source .venv/bin/activate
 
-ROC curves were generated to compare model performance and identify the best predictive model.
+pip install pandas numpy scikit-learn matplotlib seaborn jupyter
+jupyter notebook
+```
 
-## Key Findings
+## Next Improvements
 
-Important churn indicators included:
+- Separate the two projects into dedicated, focused repositories.
+- Add a reproducible requirements file and dataset/source instructions.
+- Add baseline comparisons, tuned models and clearly reported test metrics.
+- Add explainability (for example, SHAP) where appropriate.
+- Add tests and a documented inference workflow.
 
-* Contract type
-* Monthly charges
-* Customer tenure
-* Technical support availability
-* Online security services
-* Payment methods
+## Author
 
-## Future Improvements
+**Omkar Kulkarni**  
+Data Analytics · Machine Learning · Predictive Modelling
 
-* Hyperparameter tuning
-* Feature selection
-* XGBoost and LightGBM implementation
-* Customer segmentation analysis
-* Model deployment using Flask or Streamlit
-
----
-
-# 🩺 Project 2: Diabetes Risk Prediction Using Machine Learning
-
-## Project Overview
-
-This project develops a predictive analytics pipeline to detect diabetes risk using diagnostic medical measurements from the Pima Indians Diabetes Dataset. The objective is to assist healthcare professionals by identifying high-risk patients through machine learning techniques.
-
-## Dataset
-
-* Dataset: Pima Indians Diabetes Dataset (UCI Machine Learning Repository)
-* Number of records: 768
-* Features: 8 diagnostic measurements
-* Target: Diabetes outcome (Positive/Negative)
-
-## Technologies Used
-
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* Matplotlib
-* Seaborn
-
-## Methodology
-
-### 1. Data Acquisition
-
-The Pima Indians Diabetes dataset was imported directly from a public repository.
-
-### 2. Data Preprocessing
-
-* Missing medical values represented by zeros were replaced with NaN values
-* Median imputation was applied
-* Feature normalization was performed using StandardScaler
-
-### 3. Model Development
-
-A Random Forest Classifier was implemented to predict diabetes risk.
-
-### 4. Model Evaluation
-
-Performance metrics used:
-
-* Classification Report
-* Precision
-* Recall
-* F1-Score
-* ROC-AUC Score
-
-### 5. Feature Importance Analysis
-
-Feature importance scores were calculated to identify key risk factors influencing diabetes prediction.
-
-## Key Findings
-
-The model identified important predictors such as:
-
-* Glucose Level
-* BMI
-* Age
-* Diabetes Pedigree Function
-* Insulin Levels
-
-## Ethical Considerations
-
-* Patient data anonymization
-* Informed consent requirements
-* Bias mitigation strategies
-* Healthcare data security and privacy compliance
-
-## Future Improvements
-
-* Hyperparameter tuning
-* Cross-validation
-* Explainable AI (SHAP/LIME)
-* Deep learning approaches
-* Deployment using Flask/Streamlit
-
----
-
-# 📈 Skills Demonstrated
-
-* Data Cleaning and Preprocessing
-* Exploratory Data Analysis (EDA)
-* Feature Engineering
-* Machine Learning Classification
-* Model Evaluation and Validation
-* Cross Validation
-* Data Visualization
-* Predictive Analytics
-* Feature Importance Analysis
-* Ethical AI and Responsible Data Science
-
----
-
-## 🛠 Tools & Libraries
-
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* Matplotlib
-* Seaborn
-* Jupyter Notebook / Google Colab
-
----
-
-## 👨‍💻 Author
-
-**Omkar Kulkarni**
-
-This repository was developed as part of a Machine Learning and Data Analytics portfolio to demonstrate practical applications of predictive analytics in business and healthcare domains.
+[Portfolio](https://omkar-kulkarni-portfolio.omkar260205.chatgpt.site/) · [GitHub](https://github.com/kulkarnielder-ux)
